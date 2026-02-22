@@ -81,18 +81,18 @@ export function AppSidebar() {
       <SidebarFooter className="p-4 border-t border-border">
         <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
           <div className="flex items-center gap-2 mb-2">
-            <Crown className="h-4 w-4 text-primary" />
+            <Zap className="h-4 w-4 text-primary" />
             <span className="text-sm font-bold text-primary">Free Plan</span>
           </div>
           <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
-            5 generations/mo. Upgrade for unlimited access.
+            3 generations total. Upgrade to Plus, Premium, or Enterprise.
           </p>
           <Link href="/pricing">
             <button
               data-testid="button-sidebar-upgrade"
               className="w-full h-8 rounded-lg bg-primary text-primary-foreground text-xs font-bold tracking-wide hover:bg-primary/90 transition-colors"
             >
-              Upgrade Now
+              View Plans
             </button>
           </Link>
         </div>
