@@ -7,11 +7,15 @@ import { useGenerateAd } from "@/hooks/use-ads";
 import { AdDisplay } from "@/components/ad-display";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { insertAdSchema } from "@shared/schema";
 
 const formSchema = insertAdSchema.pick({ productLink: true }).extend({
   productLink: z.string().url("Please enter a valid HTTP/HTTPS URL"),
+  agreedToTerms: z.literal(true, {
+    errorMap: () => ({ message: "You must agree to the Terms & Conditions to continue." }),
+  }),
 });
 
 export default function Home() {
@@ -22,6 +26,7 @@ export default function Home() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       productLink: "",
+      agreedToTerms: false as unknown as true,
     },
   });
 
@@ -56,44 +61,78 @@ export default function Home() {
       <section className="mb-16 relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both">
         <div className="bg-card rounded-3xl p-2 shadow-[0_0_30px_0_rgba(212,175,55,0.08)] border border-border max-w-3xl">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col sm:flex-row gap-2">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
+                <FormField
+                  control={form.control}
+                  name="productLink"
+                  render={({ field }) => (
+                    <FormItem className="flex-1 relative space-y-0">
+                      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-primary/60 pointer-events-none">
+                        <Link2 className="h-5 w-5" />
+                      </div>
+                      <FormControl>
+                        <Input
+                          data-testid="input-product-link"
+                          placeholder="https://example.com/product"
+                          className="h-14 sm:h-16 pl-12 pr-4 text-base md:text-lg rounded-2xl border-none bg-transparent shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/50 text-foreground"
+                          {...field}
+                        />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
+                <Button
+                  data-testid="button-create-ads"
+                  type="submit"
+                  disabled={generateAdMutation.isPending}
+                  className="h-14 sm:h-16 px-8 rounded-2xl text-base font-bold shadow-[0_0_20px_0_rgba(212,175,55,0.3)] hover:-translate-y-0.5 transition-all duration-200 bg-primary text-primary-foreground hover:bg-primary/90"
+                >
+                  {generateAdMutation.isPending ? (
+                    <>
+                      <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                      Generating...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="mr-2 h-5 w-5" />
+                      Create Ads
+                    </>
+                  )}
+                </Button>
+              </div>
+
               <FormField
                 control={form.control}
-                name="productLink"
+                name="agreedToTerms"
                 render={({ field }) => (
-                  <FormItem className="flex-1 relative space-y-0">
-                    <div className="absolute left-4 top-1/2 -translate-y-1/2 text-primary/60 pointer-events-none">
-                      <Link2 className="h-5 w-5" />
+                  <FormItem className="px-3 pb-2">
+                    <div className="flex items-center gap-2.5">
+                      <FormControl>
+                        <Checkbox
+                          data-testid="checkbox-terms"
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                          className="border-border data-[state=checked]:bg-primary data-[state=checked]:border-primary"
+                        />
+                      </FormControl>
+                      <FormLabel className="text-sm text-muted-foreground font-normal cursor-pointer select-none">
+                        I agree to the{" "}
+                        <a
+                          href="/terms"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors"
+                          data-testid="link-terms-inline"
+                        >
+                          Terms &amp; Conditions
+                        </a>
+                      </FormLabel>
                     </div>
-                    <FormControl>
-                      <Input
-                        data-testid="input-product-link"
-                        placeholder="https://example.com/product"
-                        className="h-14 sm:h-16 pl-12 pr-4 text-base md:text-lg rounded-2xl border-none bg-transparent shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/50 text-foreground"
-                        {...field}
-                      />
-                    </FormControl>
+                    <FormMessage className="text-xs pl-0.5" />
                   </FormItem>
                 )}
               />
-              <Button
-                data-testid="button-create-ads"
-                type="submit"
-                disabled={generateAdMutation.isPending}
-                className="h-14 sm:h-16 px-8 rounded-2xl text-base font-bold shadow-[0_0_20px_0_rgba(212,175,55,0.3)] hover:-translate-y-0.5 transition-all duration-200 bg-primary text-primary-foreground hover:bg-primary/90"
-              >
-                {generateAdMutation.isPending ? (
-                  <>
-                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                    Generating...
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="mr-2 h-5 w-5" />
-                    Create Ads
-                  </>
-                )}
-              </Button>
             </form>
           </Form>
           {form.formState.errors.productLink && (
