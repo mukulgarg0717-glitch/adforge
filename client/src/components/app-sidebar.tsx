@@ -1,4 +1,4 @@
-import { Sparkles, History, Crown, Zap } from "lucide-react";
+import { Sparkles, History, Crown, Zap, ScrollText } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import {
   Sidebar,
@@ -96,6 +96,14 @@ export function AppSidebar() {
             </button>
           </Link>
         </div>
+        <Link
+          href="/terms"
+          data-testid="link-terms"
+          className="flex items-center gap-2 mt-3 px-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <ScrollText className="h-3.5 w-3.5" />
+          Terms &amp; Conditions
+        </Link>
       </SidebarFooter>
     </Sidebar>
   );
