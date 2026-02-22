@@ -80,8 +80,14 @@ export default function Terms() {
         <section>
           <h2 className="text-xl font-display font-bold text-foreground mb-3">7. Privacy</h2>
           <p className="text-muted-foreground leading-relaxed">
-            Your use of AdForge is also governed by our Privacy Policy. By using the service, you consent to the
-            collection and use of your information as described therein.
+            Your use of AdForge is also governed by our{" "}
+            <a
+              href="/privacy"
+              className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors"
+            >
+              Privacy Policy
+            </a>
+            . By using the service, you consent to the collection and use of your information as described therein.
           </p>
         </section>
 

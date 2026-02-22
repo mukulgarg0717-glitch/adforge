@@ -1,4 +1,4 @@
-import { Sparkles, History, Crown, Zap, ScrollText } from "lucide-react";
+import { Sparkles, History, Crown, Zap, ScrollText, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import {
   Sidebar,
@@ -96,14 +96,28 @@ export function AppSidebar() {
             </button>
           </Link>
         </div>
-        <Link
-          href="/terms"
-          data-testid="link-terms"
-          className="flex items-center gap-2 mt-3 px-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
-        >
-          <ScrollText className="h-3.5 w-3.5" />
-          Terms &amp; Conditions
-        </Link>
+        <div className="flex items-center gap-3 mt-3 px-2">
+          <Link
+            href="/terms"
+            data-testid="link-terms"
+            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ScrollText className="h-3.5 w-3.5" />
+            Terms
+          </Link>
+          <span className="text-muted-foreground/40 text-xs">·</span>
+          <Link
+            href="/privacy"
+            data-testid="link-privacy"
+            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Privacy Policy
+          </Link>
+        </div>
+        <p className="mt-2 px-2 text-xs text-muted-foreground/50">
+          © 2026 AdForge. All Rights Reserved.
+        </p>
       </SidebarFooter>
     </Sidebar>
   );
