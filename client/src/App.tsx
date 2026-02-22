@@ -8,6 +8,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 
 import Home from "@/pages/home";
 import History from "@/pages/history";
+import Pricing from "@/pages/pricing";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -15,6 +16,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/history" component={History} />
+      <Route path="/pricing" component={Pricing} />
       <Route component={NotFound} />
     </Switch>
   );

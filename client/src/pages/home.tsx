@@ -38,17 +38,23 @@ export default function Home() {
   return (
     <div className="min-h-screen p-4 md:p-8 lg:p-12 pb-24 max-w-6xl mx-auto flex flex-col">
       <header className="mb-12 md:mb-20 pt-8 animate-in fade-in slide-in-from-top-4 duration-700">
+        <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-6">
+          <Sparkles className="h-3.5 w-3.5" />
+          AI-Powered Ad Generation
+        </div>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-foreground text-balance">
           Transform links into <br className="hidden md:block"/>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary/80 to-primary">high-converting ads</span>.
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-primary">
+            high-converting ads
+          </span>.
         </h1>
         <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-2xl text-balance">
-          Paste any product URL below. Our AI analyzes the page and instantly drafts compelling copy tailored for Instagram, Facebook, YouTube Shorts, Pinterest, and Snapchat.
+          Paste any product URL. Our AI instantly crafts compelling copy for Instagram, Facebook, YouTube Shorts, Pinterest, and Snapchat.
         </p>
       </header>
 
       <section className="mb-16 relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both">
-        <div className="bg-background rounded-3xl p-2 shadow-lg shadow-black/5 border border-border/60 max-w-3xl">
+        <div className="bg-card rounded-3xl p-2 shadow-[0_0_30px_0_rgba(212,175,55,0.08)] border border-border max-w-3xl">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col sm:flex-row gap-2">
               <FormField
@@ -56,23 +62,25 @@ export default function Home() {
                 name="productLink"
                 render={({ field }) => (
                   <FormItem className="flex-1 relative space-y-0">
-                    <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none">
+                    <div className="absolute left-4 top-1/2 -translate-y-1/2 text-primary/60 pointer-events-none">
                       <Link2 className="h-5 w-5" />
                     </div>
                     <FormControl>
-                      <Input 
-                        placeholder="https://example.com/product" 
-                        className="h-14 sm:h-16 pl-12 pr-4 text-base md:text-lg rounded-2xl border-none bg-transparent shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/60"
-                        {...field} 
+                      <Input
+                        data-testid="input-product-link"
+                        placeholder="https://example.com/product"
+                        className="h-14 sm:h-16 pl-12 pr-4 text-base md:text-lg rounded-2xl border-none bg-transparent shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/50 text-foreground"
+                        {...field}
                       />
                     </FormControl>
                   </FormItem>
                 )}
               />
-              <Button 
-                type="submit" 
+              <Button
+                data-testid="button-create-ads"
+                type="submit"
                 disabled={generateAdMutation.isPending}
-                className="h-14 sm:h-16 px-8 rounded-2xl text-base font-semibold shadow-md hover:-translate-y-0.5 transition-transform"
+                className="h-14 sm:h-16 px-8 rounded-2xl text-base font-bold shadow-[0_0_20px_0_rgba(212,175,55,0.3)] hover:-translate-y-0.5 transition-all duration-200 bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 {generateAdMutation.isPending ? (
                   <>
@@ -94,9 +102,9 @@ export default function Home() {
             </div>
           )}
         </div>
-        
+
         {generateAdMutation.isPending && (
-          <div className="mt-4 text-center text-sm font-medium text-muted-foreground animate-pulse flex justify-center items-center gap-2">
+          <div className="mt-4 text-center text-sm font-medium text-primary/70 animate-pulse flex justify-center items-center gap-2">
             <Loader2 className="h-4 w-4 animate-spin" />
             Analyzing product and crafting multi-platform copy...
           </div>
@@ -110,12 +118,12 @@ export default function Home() {
       )}
 
       {!activeAd && !generateAdMutation.isPending && (
-        <section className="flex-1 flex items-center justify-center opacity-40 select-none animate-in fade-in duration-1000 delay-300 fill-mode-both">
-          <div className="flex flex-col items-center gap-4">
-            <div className="h-24 w-24 rounded-full border-2 border-dashed border-muted-foreground/30 flex items-center justify-center">
-              <Sparkles className="h-8 w-8 text-muted-foreground/50" />
+        <section className="flex-1 flex items-center justify-center select-none animate-in fade-in duration-1000 delay-300 fill-mode-both">
+          <div className="flex flex-col items-center gap-4 opacity-30">
+            <div className="h-24 w-24 rounded-full border-2 border-dashed border-primary/40 flex items-center justify-center">
+              <Sparkles className="h-8 w-8 text-primary" />
             </div>
-            <p className="font-display font-medium text-muted-foreground">Awaiting a product link</p>
+            <p className="font-display font-bold text-primary">Paste a product link above</p>
           </div>
         </section>
       )}

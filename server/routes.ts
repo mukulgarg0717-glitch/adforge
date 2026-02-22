@@ -61,26 +61,29 @@ export async function registerRoutes(
 
       const input = api.ads.generate.input.parse(req.body);
       
-      const prompt = `
-      Product link: ${input.productLink}
+      const PLATFORMS = ["Instagram", "Facebook", "YouTube Shorts", "Pinterest", "Snapchat"];
 
-      Create promotional ad content for:
-      1. Instagram post
-      2. Facebook ad
-      3. YouTube Shorts script (30 sec)
-      4. Pinterest pin description
-      5. Snapchat ad copy
+      const systemPrompt = `You are an expert affiliate marketer AI.
+You create high-converting ads for each platform.
+Output clean JSON only with keys: "instagram", "facebook", "youtube", "pinterest", "snapchat".
+Each value should include a headline, description/script, and hashtags where applicable.`;
 
-      Tone: Trustworthy, modern, conversion-focused
-      
-      Format the response as a JSON object with the following keys exactly:
-      "instagram", "facebook", "youtube", "pinterest", "snapchat".
-      Each key should contain the generated text for that platform.
-      `;
+      const userPrompt = `Product Link: ${input.productLink}
+
+Generate promotional ad content for these platforms: ${PLATFORMS.join(", ")}.
+Each platform ad must have:
+- A compelling headline
+- Engaging description or script
+- Relevant hashtags (where applicable)
+
+Format as a JSON object with keys exactly: "instagram", "facebook", "youtube", "pinterest", "snapchat".`;
 
       const response = await openai.chat.completions.create({
-        model: "gpt-5.1",
-        messages: [{ role: "user", content: prompt }],
+        model: "gpt-4o-mini",
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
         response_format: { type: "json_object" },
       });
 
