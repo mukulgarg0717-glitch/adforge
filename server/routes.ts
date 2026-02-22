@@ -23,8 +23,42 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/user", async (req, res) => {
+    const username = "default_user"; // Simple demo user
+    let user = await storage.getUser(username);
+    if (!user) {
+      user = await storage.createUser({ username, plan: "free" });
+    }
+    res.json(user);
+  });
+
+  app.post("/api/upgrade", async (req, res) => {
+    const { plan } = req.body;
+    const username = "default_user";
+    const user = await storage.getUser(username);
+    if (!user) return res.status(404).json({ message: "User not found" });
+    
+    const updatedUser = await storage.updateUserPlan(user.id, plan);
+    res.json(updatedUser);
+  });
+
   app.post(api.ads.generate.path, async (req, res) => {
     try {
+      const username = "default_user";
+      let user = await storage.getUser(username);
+      if (!user) {
+        user = await storage.createUser({ username, plan: "free" });
+      }
+
+      // Plan limits
+      const limits: Record<string, number> = { free: 3, pro: 50, enterprise: 1000 };
+      if (user.generationsCount >= limits[user.plan]) {
+        return res.status(403).json({ 
+          message: `Generation limit reached for ${user.plan} plan. Please upgrade to continue.`,
+          limitReached: true
+        });
+      }
+
       const input = api.ads.generate.input.parse(req.body);
       
       const prompt = `
@@ -65,6 +99,8 @@ export async function registerRoutes(
         pinterest: generatedAds.pinterest || "",
         snapchat: generatedAds.snapchat || "",
       });
+
+      await storage.updateUserGenerations(user.id, user.generationsCount + 1);
 
       res.status(200).json(ad);
     } catch (err) {
